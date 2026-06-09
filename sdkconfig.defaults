@@ -1,0 +1,177 @@
+# ==============================================================================
+# sdkconfig.defaults — FOX-RSIM v1
+# ==============================================================================
+# Base: Remote_Nic_LoRaWAN-main/sdkconfig.defaults
+# Adaptações documentadas abaixo.
+#
+# Para regenerar via menuconfig:
+#   pio run --target menuconfig --environment esp32dev
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Arduino framework (idêntico ao original)
+# ------------------------------------------------------------------------------
+CONFIG_ENABLE_ARDUINO_DEPENDS=y
+CONFIG_AUTOSTART_ARDUINO=n
+CONFIG_MBEDTLS_PSK_MODES=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_PSK=y
+
+# ------------------------------------------------------------------------------
+# Arduino selective compilation
+# Mantidas apenas as libs necessárias para FOX-RSIM v1 Fase 1.
+# Todas desabilitadas — não há WiFi, BLE, OTA, FS, etc. nesta fase.
+# (idêntico ao original LoRaWAN)
+# ------------------------------------------------------------------------------
+CONFIG_ARDUINO_SELECTIVE_COMPILATION=y
+CONFIG_ARDUINO_SELECTIVE_ArduinoOTA=n
+CONFIG_ARDUINO_SELECTIVE_AsyncUDP=n
+CONFIG_ARDUINO_SELECTIVE_BLE=n
+CONFIG_ARDUINO_SELECTIVE_BluetoothSerial=n
+CONFIG_ARDUINO_SELECTIVE_DNSServer=n
+CONFIG_ARDUINO_SELECTIVE_EEPROM=n
+CONFIG_ARDUINO_SELECTIVE_ESP_I2S=n
+CONFIG_ARDUINO_SELECTIVE_ESP_NOW=n
+CONFIG_ARDUINO_SELECTIVE_ESP_SR=n
+CONFIG_ARDUINO_SELECTIVE_ESPmDNS=n
+CONFIG_ARDUINO_SELECTIVE_Ethernet=n
+CONFIG_ARDUINO_SELECTIVE_FFat=n
+CONFIG_ARDUINO_SELECTIVE_FS=n
+CONFIG_ARDUINO_SELECTIVE_HTTPClient=n
+CONFIG_ARDUINO_SELECTIVE_HTTPUpdate=n
+CONFIG_ARDUINO_SELECTIVE_Insights=n
+CONFIG_ARDUINO_SELECTIVE_LittleFS=n
+CONFIG_ARDUINO_SELECTIVE_Matter=n
+CONFIG_ARDUINO_SELECTIVE_NetBIOS=n
+CONFIG_ARDUINO_SELECTIVE_Network=n
+CONFIG_ARDUINO_SELECTIVE_OpenThread=n
+CONFIG_ARDUINO_SELECTIVE_PPP=n
+CONFIG_ARDUINO_SELECTIVE_Preferences=n
+CONFIG_ARDUINO_SELECTIVE_RainMaker=n
+CONFIG_ARDUINO_SELECTIVE_SD_MMC=n
+CONFIG_ARDUINO_SELECTIVE_SD=n
+CONFIG_ARDUINO_SELECTIVE_SimpleBLE=n
+CONFIG_ARDUINO_SELECTIVE_SPIFFS=n
+CONFIG_ARDUINO_SELECTIVE_SPI=n
+CONFIG_ARDUINO_SELECTIVE_Ticker=n
+CONFIG_ARDUINO_SELECTIVE_Update=n
+CONFIG_ARDUINO_SELECTIVE_USB=n
+CONFIG_ARDUINO_SELECTIVE_WebServer=n
+CONFIG_ARDUINO_SELECTIVE_NetworkClientSecure=n
+CONFIG_ARDUINO_SELECTIVE_WiFi=n
+CONFIG_ARDUINO_SELECTIVE_WiFiProv=n
+CONFIG_ARDUINO_SELECTIVE_Wire=n
+CONFIG_ARDUINO_SELECTIVE_Zigbee=n
+
+# ------------------------------------------------------------------------------
+# Compiler Optimization (idêntico ao original)
+# ------------------------------------------------------------------------------
+CONFIG_BOOTLOADER_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# ------------------------------------------------------------------------------
+# FreeRTOS (idêntico ao original)
+# 1000 Hz tick garante resolução de 1ms para taskDelayUntil nos ciclos ABNT
+# ------------------------------------------------------------------------------
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_TIMER_TASK_PRIORITY=1
+CONFIG_FREERTOS_TIMER_QUEUE_LENGTH=10
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=4096
+
+# ------------------------------------------------------------------------------
+# ESP System (idêntico ao original)
+# Stack de 8KB para app_main — suficiente para init + taskCreate
+# ------------------------------------------------------------------------------
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# ------------------------------------------------------------------------------
+# Watchdog
+# [ADAPTADO] 30s — adequado para ABNT NBR 14522 @ 9600 baud
+# Ciclo normal: ~10 comandos × (74ms TX + 268ms resposta) ≈ 3.5s
+# Com 3 retries por comando no pior caso: ~10 × 3 × 2s ≈ 60s — usar 30s
+# para cobertura de ciclo normal + folga para 1 retry.
+# ------------------------------------------------------------------------------
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=30
+
+# ------------------------------------------------------------------------------
+# Serial flasher / Flash size (idêntico ao original LoRaWAN)
+# ------------------------------------------------------------------------------
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_HEADER_FLASHSIZE_UPDATE=y
+
+# ------------------------------------------------------------------------------
+# Partition Table (idêntico ao original)
+# ------------------------------------------------------------------------------
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions/partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+CONFIG_PARTITION_TABLE_MD5=y
+
+# ------------------------------------------------------------------------------
+# UART ISR in IRAM (idêntico ao original)
+# Crítico para porta óptica a 300 baud — evita jitter de ISR por cache miss
+# ------------------------------------------------------------------------------
+CONFIG_UART_ISR_IN_IRAM=y
+
+# ------------------------------------------------------------------------------
+# Auto-detect flash chips (idêntico ao original)
+# ------------------------------------------------------------------------------
+CONFIG_SPI_FLASH_SUPPORT_BOYA_CHIP=y
+
+# ------------------------------------------------------------------------------
+# Security features (desabilitado — idêntico ao original)
+# ------------------------------------------------------------------------------
+#CONFIG_SECURE_FLASH_ENC_ENABLED=y
+#CONFIG_SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT=y
+
+# ------------------------------------------------------------------------------
+# FreeRTOS Trace (idêntico ao original)
+# ------------------------------------------------------------------------------
+CONFIG_FREERTOS_USE_TRACE_FACILITY=n
+
+# ------------------------------------------------------------------------------
+# Log Level
+# [ADAPTADO] Alterado de NONE → INFO
+# Motivo: FOX-RSIM v1 Fase 1 requer visualização dos dados no Serial Monitor.
+#         ESP_LOGI/ESP_LOGE com tags [METER] e [ABNT] precisam ser visíveis.
+#         No original LoRaWAN todos os logs estavam em NONE (produção).
+#         Reverter para NONE antes de deploy em campo.
+#
+# Log options: NONE | ERROR | WARN | INFO | DEBUG | VERBOSE
+# https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/log.html
+# ------------------------------------------------------------------------------
+CONFIG_BOOTLOADER_LOG_VERSION_2=y
+CONFIG_BOOTLOADER_LOG_VERSION=2
+CONFIG_LOG_VERSION_2=y
+CONFIG_LOG_VERSION=2
+CONFIG_LOG_COLORS=y
+CONFIG_LOG_COLORS_SUPPORT=y
+# Bootloader: manter silencioso
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+# Runtime: INFO para visualizar dados ABNT no Serial Monitor
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL=3
+# Arduino HAL: sem logs (reduz ruído)
+CONFIG_ARDUHAL_LOG_DEFAULT_LEVEL_NONE=y
+CONFIG_ARDUHAL_LOG_DEFAULT_LEVEL=0
+
+# ------------------------------------------------------------------------------
+# TLS / MQTT / PPP — desabilitados na Fase 1
+# [ADAPTADO] Não incluídos (presentes no SIM7600 mas irrelevantes na Fase 1)
+# Motivo: GSM A7670SA desabilitado (USE_GSM_A7670SA=0).
+#         Adicionar bloco abaixo na Fase 2 ao habilitar o modem:
+#
+# CONFIG_ESP_TLS_INSECURE=y
+# CONFIG_ESP_TLS_SKIP_SERVER_CERT_VERIFY=y
+# CONFIG_MQTT_PROTOCOL_311=y
+# CONFIG_MQTT_TRANSPORT_SSL=y
+# CONFIG_MQTT_TRANSPORT_WEBSOCKET=n
+# CONFIG_MQTT_TRANSPORT_WEBSOCKET_SECURE=n
+# CONFIG_MQTT_SKIP_PUBLISH_IF_DISCONNECTED=y
+# CONFIG_LWIP_PPP_SUPPORT=y
+# CONFIG_LWIP_PPP_NOTIFY_PHASE_SUPPORT=y
+# CONFIG_LWIP_PPP_PAP_SUPPORT=y
+# CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=4096
+# CONFIG_LWIP_PPP_ENABLE_IPV6=n
+# CONFIG_ESP_MODEM_CMUX_DEFRAGMENT_PAYLOAD=n
+# CONFIG_ESP_MODEM_CMUX_DELAY_AFTER_DLCI_SETUP=0
+# ------------------------------------------------------------------------------

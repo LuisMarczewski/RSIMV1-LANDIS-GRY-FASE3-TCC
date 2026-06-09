@@ -1,0 +1,141 @@
+{
+    "actionButtons": {
+        "defaultColor": "Lime",
+        "commands": [
+            {
+                "name": "$(trash)",
+                "tooltip": "Clear Full Build",
+                "singleInstance": true,
+                "cwd": "${workspaceFolder}/scripts",
+                "command": "${workspaceFolder}/scripts/clear_full_build.bat"
+            },
+            {
+                "name": "$(sync)",
+                "tooltip": "Reload ",
+                "useVsCodeApi": true,
+                "command": "workbench.action.reloadWindow"
+            },
+            {
+                "name": "$(gear)",
+                "tooltip": "Menu Config",
+                "singleInstance": true,
+                "cwd": "${workspaceFolder}",
+                "command": "C:\\Users\\*\\.platformio\\penv\\Scripts\\platformio.exe run --target menuconfig"
+            },
+            {
+                "name": "$(server-process)",
+                "tooltip": "Platform Check Version",
+                "singleInstance": true,
+                "cwd": "${workspaceFolder}/scripts",
+                "command": "${workspaceFolder}/scripts/platform_check_version.bat"
+            },
+            {
+                "name": "$(package)",
+                "tooltip": "Library Check Version",
+                "singleInstance": true,
+                "cwd": "${workspaceFolder}/scripts",
+                "command": "${workspaceFolder}/scripts/libraries_check_version.bat"
+            },
+            {
+                "name": "$(globe)",
+                "tooltip": "Web Build",
+                "singleInstance": true,
+                "cwd": "${workspaceFolder}/web_builder",
+                "command": "gulp.cmd"
+            },
+            {
+                "name": "$(plug)",
+                "tooltip": "Serial Monitor",
+                "useVsCodeApi": true,
+                "command": "platformio-ide.serialMonitor"
+            },
+            {
+                "name": "$(pass)",
+                "tooltip": "Build",
+                "useVsCodeApi": true,
+                "command": "platformio-ide.build"
+            },
+            {
+                "name": "$(cloud-upload)",
+                "tooltip": "Upload",
+                "useVsCodeApi": true,
+                "command": "platformio-ide.upload"
+            },
+            {
+                "name": "$(debug-alt)",
+                "tooltip": "Upload + Monitor",
+                "useVsCodeApi": true,
+                "command": "platformio-ide.uploadAndMonitor"
+            }
+        ]
+    },
+    "files.associations": {
+        "format": "cpp",
+        "cstdlib": "cpp",
+        "system_error": "cpp",
+        "typeinfo": "cpp",
+        "string": "cpp",
+        "array": "cpp",
+        "atomic": "cpp",
+        "bit": "cpp",
+        "cctype": "cpp",
+        "charconv": "cpp",
+        "clocale": "cpp",
+        "cmath": "cpp",
+        "compare": "cpp",
+        "concepts": "cpp",
+        "condition_variable": "cpp",
+        "cstdarg": "cpp",
+        "cstddef": "cpp",
+        "cstdint": "cpp",
+        "cstdio": "cpp",
+        "cstring": "cpp",
+        "ctime": "cpp",
+        "cwchar": "cpp",
+        "cwctype": "cpp",
+        "deque": "cpp",
+        "list": "cpp",
+        "map": "cpp",
+        "set": "cpp",
+        "unordered_map": "cpp",
+        "unordered_set": "cpp",
+        "vector": "cpp",
+        "exception": "cpp",
+        "algorithm": "cpp",
+        "functional": "cpp",
+        "iterator": "cpp",
+        "memory": "cpp",
+        "memory_resource": "cpp",
+        "numeric": "cpp",
+        "optional": "cpp",
+        "random": "cpp",
+        "ratio": "cpp",
+        "string_view": "cpp",
+        "tuple": "cpp",
+        "type_traits": "cpp",
+        "utility": "cpp",
+        "initializer_list": "cpp",
+        "iomanip": "cpp",
+        "iosfwd": "cpp",
+        "istream": "cpp",
+        "limits": "cpp",
+        "mutex": "cpp",
+        "new": "cpp",
+        "numbers": "cpp",
+        "ostream": "cpp",
+        "semaphore": "cpp",
+        "span": "cpp",
+        "sstream": "cpp",
+        "stdexcept": "cpp",
+        "stop_token": "cpp",
+        "streambuf": "cpp",
+        "text_encoding": "cpp",
+        "thread": "cpp",
+        "cinttypes": "cpp",
+        "variant": "cpp",
+        "bitset": "cpp",
+        "regex": "cpp",
+        "esp_modem_api.h": "c",
+        "*.inc": "cpp"
+    }
+}

@@ -1,0 +1,5 @@
+default_app_4m_1.3m_1.4m_ota.csv	-> app0=1.3M, app1=1.3M, SPIFFS=1.4M
+default_app_4m_1.3m_2.7m_no_ota.csv	-> app0=1.3M, app1=0M, SPIFFS=2.7M
+custom_app_4m_1.5m_1m_ota.csv       	-> app0=1.5M, app1=1.5M, SPIFFS=1M
+custom_app_4m_1.75m_0.5m_ota.csv	-> app0=1.75M, app1=1.75M, SPIFFS=0.5M
+custom_app_16m_3m_10m_ota.csv		-> app0=3M, app1=3M, SPIFFS=10M

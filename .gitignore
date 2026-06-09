@@ -1,0 +1,8 @@
+.pio
+.vscode/*
+!.vscode/settings.json
+sdkconfig.*
+!sdkconfig.defaults
+releases
+.git_backup_antigo/
+docs/
