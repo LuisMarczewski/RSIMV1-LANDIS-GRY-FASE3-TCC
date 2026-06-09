@@ -5,4 +5,11 @@ sdkconfig.*
 !sdkconfig.defaults
 releases
 .git_backup_antigo/
-docs/
+
+# Ignora a pasta docs (capitulos do TCC), EXCETO as imagens usadas no README
+docs/*
+!docs/board_front.png
+!docs/board_angle.png
+!docs/schematic_main.png
+!docs/schematic_power.png
+!docs/schematic_gsm.png
